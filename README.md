@@ -1,144 +1,83 @@
 # Neuma
 
-An Android app for musical ear training through serious games, developed as an undergraduate thesis at **Universidad Nacional de Mar del Plata, Argentina**.
+**An Android ear-training app built around serious games, on-device audio processing, and adaptive difficulty.**
 
-Neuma explores how interactive musical exercises, on-device audio processing, and adaptive difficulty can support ear-training practice. The current prototype implements a musical Simon game with a touch piano and offline session history.
+Neuma is my undergraduate thesis project in Computer Engineering at **Universidad Nacional de Mar del Plata, Argentina**. It brings musical memory, timbre recognition, singing, rhythm, and score reading into a shared practice environment, with a botanical storybook visual identity called *Music Garden*.
 
-**Status:** prototype in development · **Current version:** 0.2.1 · **Platform:** Android 8.0+
+The app runs offline. Game sessions and progress stay on the device, with JSON export and a recovery archive for local data.
 
-## Preview
+## Explore the project
 
-### Musical Simon
+Active development is on [`trabajo/integracion-v0.12.15`](https://github.com/SaladinoJC/Neuma-Thesis/tree/trabajo/integracion-v0.12.15). The branch name is historical; it does not indicate the current app version.
 
-Listen to a sequence, then reproduce it on the piano. Each completed round adds a note; the first incorrect answer ends the session.
+| Location | Status as of November 30, 2026 |
+| --- | --- |
+| `main` | Early prototype source; switch to the development branch for the broader application. |
+| Published development branch | Version **0.12.27**, with five musical activities and the complementary tuner. |
+| Local work in progress | Version **0.12.32**, expanding Defender's piano mode, independent progression, and data compatibility checks. These changes are not yet published. |
 
-![Musical Simon with a landscape piano keyboard](docs/imagenes/prototipo-v0.2.1/piano.png)
+This is a research prototype. Device testing and evaluation are ongoing; functional tests do not establish learning effectiveness.
 
-<details>
-<summary>Main menu and session setup</summary>
+## Musical activities
 
-<p>
-  <img src="docs/imagenes/prototipo-v0.2.1/menu.png" alt="Neuma prototype main menu" width="240">
-</p>
+| Activity | Practice |
+| --- | --- |
+| **Musical Simon** | Listen to a growing sequence and reproduce it on a touch piano. |
+| **Instrument recognition** | Identify instruments from recorded examples. |
+| **Vocal intervals** | Sing intervals with pitch feedback from microphone input. |
+| **Rhythm Tap** | Read generated rhythmic exercises and reproduce their timing. |
+| **Defender** | Read notes and chords while targets approach; the local expansion adds piano-key responses. |
+| **Guitar tuner** | Complementary free, guided, and ear-training modes. |
 
-![Scale selection and session preparation](docs/imagenes/prototipo-v0.2.1/preparacion.png)
-
-Screenshots show the current Spanish-language interface.
-
-</details>
-
-## Implemented
-
-- **Musical Simon:** sequence playback, note-by-note answers, round progression, and a session summary.
-- **Touch piano:** pentatonic, major diatonic, and chromatic scale selection, with sampled piano audio.
-- **Responsive note input:** player taps are processed without waiting for the previous sample to finish.
-- **Session continuity:** rotating or recreating the screen preserves the current game.
-- **Local history:** completed and interrupted sessions are saved as versioned JSON; the menu shows the five most recent sessions.
-- **Offline play:** piano samples are bundled with the app. The current game requires neither a network connection nor microphone access.
+Mamdani fuzzy logic supports dynamic difficulty adjustment and progression in several activities. Progress is tracked by the relevant skill and practice conditions. The rules and thresholds are experimental and remain subject to evaluation.
 
 ## Engineering
 
-| Area | Implementation |
+| Area | Approach |
 | --- | --- |
-| Interface | Kotlin, Jetpack Compose, Material 3 |
-| State and lifecycle | ViewModel, Kotlin coroutines |
-| Game logic | A Kotlin session model independent of Compose |
-| Audio | AudioTrack for sequence presentation; preloaded SoundPool samples for player input |
-| Persistence | Kotlin serialization and JSON in app-private storage |
-| Verification | JVM unit tests, Android instrumented tests, Android Lint |
+| Android UI | Kotlin, Jetpack Compose, Material 3 |
+| Session state | ViewModel, coroutines, game rules separated from Compose |
+| Voice processing | Local audio capture and YIN pitch estimation |
+| Musical audio | Bundled samples and local playback |
+| Adaptive difficulty | Explainable Mamdani fuzzy inference with inspectable decisions |
+| Persistence | Versioned JSON, local history, export, and recovery copies |
+| Verification | JVM tests, Android instrumented tests, and Android Lint |
 
-Game rules, UI state, audio playback, and result storage have separate responsibilities. This lets the sequence and scoring logic be tested without rendering the interface.
+Audio provenance and usage terms are recorded in the project documentation. For example, see [piano audio sources and preparation](https://github.com/SaladinoJC/Neuma-Thesis/blob/trabajo/integracion-v0.12.15/docs/Audio-piano-Simon.md).
 
-The piano bank contains 23 OGG samples. Audio preparation, provenance, and conversion steps are documented in [Piano audio](docs/Audio-piano-Simon.md).
+## Build and run
 
-## Run locally
-
-### Requirements
-
-- Android Studio with **Android SDK 36** and **Build Tools 35**.
-- **JDK 17 or 21**.
-- An emulator or Android device running **API 26 or later**.
-- Internet access for the initial dependency download.
-
-### Android Studio
-
-1. Clone the repository:
-
-   ```sh
-   git clone https://github.com/SaladinoJC/Neuma-Thesis.git
-   ```
-
-2. Open the **`Plataforma/`** directory in Android Studio.
-3. Let Gradle sync and configure the Android SDK if prompted.
-4. Select the `app` run configuration and a device, then click **Run**.
-
-### Command line
-
-From `Plataforma/`, with your Android SDK configured through Android Studio, `local.properties`, or `ANDROID_HOME`:
-
-```powershell
-# Windows PowerShell
-.\gradlew.bat :app:assembleDebug
-```
+Use Android Studio with **Android SDK 36**, a compatible **JDK 17 or 21**, and an emulator or device running **Android 8.0 / API 26 or later**. The first build needs internet access to download dependencies.
 
 ```sh
-# macOS / Linux
-./gradlew :app:assembleDebug
+git clone --branch trabajo/integracion-v0.12.15 https://github.com/SaladinoJC/Neuma-Thesis.git
+cd Neuma-Thesis/Plataforma
 ```
 
-The debug APK is generated at `Plataforma/app/build/outputs/apk/debug/app-debug.apk`.
-
-## Tests and validation
-
-From `Plataforma/`:
+Open `Plataforma/` in Android Studio, configure the SDK, and run the `app` configuration. For the command line, configure `ANDROID_HOME` or `local.properties`, then:
 
 ```powershell
-# JVM tests, lint, and debug build
+# Windows PowerShell, from Plataforma/
 .\gradlew.bat :app:testDebugUnitTest :app:lintDebug :app:assembleDebug
-
-# Instrumented tests: requires a running emulator or connected device
-.\gradlew.bat :app:connectedDebugAndroidTest
 ```
 
 On macOS/Linux, use `./gradlew` instead of `.\gradlew.bat`.
 
-The [v0.2.1 verification record](docs/Verificacion-Simon-v0.2.1.md) reports **11 JVM tests and 8 Android tests passed**, a successful debug build, and lint with **0 errors and 14 warnings**, on a Pixel 6 / API 34 emulator. These are recorded results for that version; physical-device audio validation remains pending.
+The APK is generated at `Plataforma/app/build/outputs/apk/debug/app-debug.apk`. With a running emulator or a dedicated test device, instrumented tests use `:app:connectedDebugAndroidTest`. Use a separate test profile: these tests may reset app data.
 
-## Next steps
+## Repository guide
 
-- Instrument-recognition minigame.
-- Explainable dynamic difficulty adjustment using Mamdani fuzzy logic.
-- Performance-based level unlocks.
-- A separate voice pitch-estimation prototype using YIN.
-- Physical-device validation and evaluation of the proposed training approach.
+Browse these directories on the [development branch](https://github.com/SaladinoJC/Neuma-Thesis/tree/trabajo/integracion-v0.12.15):
 
-These are planned capabilities. The current prototype does not yet implement adaptive difficulty, instrument recognition, or voice analysis.
+| Path | Contents |
+| --- | --- |
+| `Plataforma/` | Android source, build scripts, tests, and development instructions |
+| `Informe/` | Thesis report in LaTeX and writing records |
+| `docs/` | Research, game specifications, demonstrations, and verification evidence |
+| `docs/adr/` | Architecture decisions |
+| `assets/` | Asset inventory and editable sources |
+| `CONTEXT.md` | Domain terminology |
 
-## Repository map
+Most research and implementation documentation is in Spanish. The application interface is also in Spanish.
 
-```text
-Neuma-Thesis/
-├── Plataforma/                 Android application and Gradle wrapper
-│   ├── app/src/main/           UI, game logic, audio, and persistence
-│   ├── app/src/test/           JVM tests
-│   ├── app/src/androidTest/    Android instrumented tests
-│   └── tools/                  Piano-sample preparation
-├── docs/                       Research, specifications, and verification records
-│   ├── adr/                    Architecture decisions
-│   └── imagenes/               Prototype screenshots
-├── CONTEXT.md                  Domain terminology
-└── README.md
-```
-
-Further documentation, primarily in Spanish:
-
-- [Android development guide](Plataforma/README.md)
-- [Prototype specification](docs/Especificacion-prototipo-v1.md)
-- [Architecture decisions](docs/adr/)
-- [Domain context](CONTEXT.md)
-
-## Credits
-
-Developed by **Juan Cruz Saladino** as an undergraduate thesis at Universidad Nacional de Mar del Plata.
-
-Piano samples originate from the **University of Iowa Electronic Music Studios**. Their provenance and usage terms are recorded in the [audio documentation](docs/Audio-piano-Simon.md).
+Developed by **Juan Cruz Saladino**, supervised by **Leonel Guccione**.
