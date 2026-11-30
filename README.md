@@ -2,7 +2,7 @@
 
 **An Android ear-training app built around serious games, on-device audio processing, and adaptive difficulty.**
 
-Neuma is my undergraduate thesis project in Computer Engineering at **Universidad Nacional de Mar del Plata, Argentina**. It brings musical memory, timbre recognition, singing, rhythm, and score reading into a shared practice environment, with a botanical storybook visual identity called *Music Garden*.
+Neuma is my undergraduate thesis project in Software Engineering at **Universidad Nacional de Mar del Plata, Argentina**. It brings musical memory, timbre recognition, singing, rhythm, and score reading into a shared practice environment, with a botanical storybook visual identity called *Music Garden*.
 
 The app runs offline. Game sessions and progress stay on the device, with JSON export and a recovery archive for local data.
 
