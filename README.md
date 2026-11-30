@@ -6,6 +6,15 @@ Neuma is my undergraduate thesis project in Software Engineering at **Universida
 
 The app runs offline. Game sessions and progress stay on the device, with JSON export and a recovery archive for local data.
 
+## Preview
+
+<p>
+  <img src="docs/portfolio/music-garden.png" alt="Music Garden book menu with the Defender activity" width="280" />
+  <img src="docs/portfolio/rhythm-exercise.png" alt="Rhythm exercise with structured musical notation" width="280" />
+</p>
+
+Existing Android development screenshots from the published development branch: the Music Garden activity menu and a Rhythm Tap exercise. These illustrate the research prototype; they do not establish learning effectiveness or a released production version.
+
 ## Explore the project
 
 Active development is on [`trabajo/integracion-v0.12.15`](https://github.com/SaladinoJC/Neuma-Thesis/tree/trabajo/integracion-v0.12.15). The branch name is historical; it does not indicate the current app version.
